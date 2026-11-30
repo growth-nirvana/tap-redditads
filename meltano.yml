@@ -19,11 +19,10 @@ plugins:
     - stream-maps
 
     settings:
-    - name: account_id
-      kind: password
-      label: Account_ID
-      description: Account ID for Reddit Ads API.
-      sensitive: true
+    - name: ad_account_ids
+      kind: array
+      label: Ad account ids
+      description: The ad accounts to sync.
 
     - name: client_id
       kind: password
@@ -53,11 +52,10 @@ plugins:
       description: Initial date to start extracting data from
 
     settings_group_validation:
-    - [account_id, client_id, client_secret, refresh_token, user_agent]
+    - [ad_account_ids, client_id, client_secret, refresh_token]
 
     config:
       start_date: '2021-01-01'
-      account_id: $REDDIT_ADS_ACCOUNT_ID
       client_id: $REDDIT_ADS_CLIENT_ID
       client_secret: $REDDIT_ADS_CLIENT_SECRET
       refresh_token: $REDDIT_ADS_REFRESH_TOKEN

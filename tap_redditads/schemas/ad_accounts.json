@@ -1,0 +1,176 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "admin_approval": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Describes the state of the account. Can only be changed by Reddit."
+    },
+    "attribution_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The attribution conversion type. Valid for cost-per-action (CPA) bid types. Also configures the attribution type to query when calculating effective-cost-per-action (eCPA) fields."
+    },
+    "app_attribution_type": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "app_click_attribution_window": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "app_view_attribution_window": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "business_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "click_attribution_window": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The window for click attributions. Used for reporting."
+    },
+    "created_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "When this entity was created ([ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html))."
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "id": {
+      "type": [
+        "string"
+      ],
+      "description": "The ad account ID."
+    },
+    "modified_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "When this entity was last changed ([ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html))."
+    },
+    "name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The entity name."
+    },
+    "pixel_partner_preferences": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string"
+        ]
+      },
+      "description": "Pixel partners allowed by the advertiser."
+    },
+    "primary_contact_member_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The primary contact member's ID."
+    },
+    "suspension_reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Why this ad account was suspended."
+    },
+    "time_zone_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The ad account type. Can only be changed by Reddit."
+    },
+    "view_attribution_window": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The window for view attributions. Used in reporting."
+    },
+    "excluded_communities": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string"
+        ]
+      },
+      "description": "The communities (\"subreddits\") excluded at the ad account level. Ads won't be eligible for auctions in these communities."
+    },
+    "excluded_keywords": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string"
+        ]
+      },
+      "description": "The keywords excluded at the ad account level. Ads won't be eligible for auctions if they contain these keywords."
+    },
+    "spend_cap_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The spend cap period applied to the ad account."
+    },
+    "ugc_addon_default_on": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Whether clients should select [Redditor Highlights](https://business.reddithelp.com/s/article/redditor-highlights) by default for eligible new ads. If null, clients should use the platform default. This preference does not itself change ad selection, existing ads, or eligibility."
+    },
+    "ad_account_id": {
+      "type": [
+        "string"
+      ],
+      "description": "The ad account ID (the same as id)."
+    }
+  }
+}

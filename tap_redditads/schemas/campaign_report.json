@@ -1,0 +1,565 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "ad_account_id": {
+      "type": [
+        "string"
+      ],
+      "description": "The ad account ID."
+    },
+    "campaign_id": {
+      "type": [
+        "string"
+      ],
+      "description": "The campaign ID."
+    },
+    "date": {
+      "type": [
+        "string"
+      ],
+      "format": "date",
+      "description": "The day of the metrics, in the report's time zone (time_zone_id)."
+    },
+    "time_zone_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The time zone the report's days are in: the ad account's own."
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The account's currency."
+    },
+    "impressions": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The impressions served for this report period."
+    },
+    "reach": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The number of unique users who saw the ad."
+    },
+    "frequency": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "The average number of times each user saw the ad."
+    },
+    "clicks": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The number of clicks detected for this report period."
+    },
+    "engaged_click": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The number of engaged clicks, such as RSVPs."
+    },
+    "spend": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "The amount spent during this report period. In the account's currency (Reddit's microcurrency divided by 1,000,000)."
+    },
+    "cpc": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "The cost-per-click for this period. In the account's currency (Reddit's microcurrency divided by 1,000,000)."
+    },
+    "ctr": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "The click-through rate for this period."
+    },
+    "ecpm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "The effective cost per mille for this period. In the account's currency (Reddit's microcurrency divided by 1,000,000)."
+    },
+    "cpv": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "The cost-per-view for this period. In the account's currency (Reddit's microcurrency divided by 1,000,000)."
+    },
+    "video_started": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The number of times the ad was served and the video began playing."
+    },
+    "video_viewable_impressions": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The number of video viewable impressions for the ad."
+    },
+    "video_fully_viewable_impressions": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The number of video fully-viewable impressions for the ad."
+    },
+    "video_watched_3_seconds": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The number of times the ad was served and at least 3 seconds of the video was played."
+    },
+    "video_watched_5_seconds": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The number of times the ad was served and at least 5 seconds of the video was played."
+    },
+    "video_watched_10_seconds": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The number of times the ad was served and at least 10 seconds of the video was played."
+    },
+    "video_watched_25_percent": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The number of times the ad was served and at least 25% of the video was played."
+    },
+    "video_watched_50_percent": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The number of times the ad was served and at least 50% of the video was played."
+    },
+    "video_watched_75_percent": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The number of times the ad was served and at least 75% of the video was played."
+    },
+    "video_watched_95_percent": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The number of times the ad was served and at least 95% of the video was played."
+    },
+    "video_watched_100_percent": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The number of times the ad was served and a user watched the entire video."
+    },
+    "video_view_rate": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "The percentage of the video that was played."
+    },
+    "video_completion_rate": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "The percentage of the video that was played."
+    },
+    "key_conversion_total_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The key conversion total count."
+    },
+    "key_conversion_clicks": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The key conversion clicks."
+    },
+    "key_conversion_views": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The key conversion views."
+    },
+    "key_conversion_rate": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "The key conversion rate."
+    },
+    "key_conversion_ecpa": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "The key conversion effective cost per action. In the account's currency (Reddit's microcurrency divided by 1,000,000)."
+    },
+    "reddit_leads": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The Reddit lead count."
+    },
+    "conversion_roas": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "The return on ad spend for purchases in this period."
+    },
+    "conversion_purchase_clicks": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The click-through conversions count."
+    },
+    "conversion_purchase_views": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The view-through conversions count."
+    },
+    "conversion_purchase_ecpa": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "The cost per purchase conversion. In the account's currency (Reddit's microcurrency divided by 1,000,000)."
+    },
+    "conversion_lead_clicks": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The click-through conversions count."
+    },
+    "conversion_lead_views": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The view-through conversions count."
+    },
+    "conversion_lead_ecpa": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "The cost per lead conversion. In the account's currency (Reddit's microcurrency divided by 1,000,000)."
+    },
+    "conversion_sign_up_clicks": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The click-through conversions count."
+    },
+    "conversion_sign_up_views": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The view-through conversions count."
+    },
+    "conversion_sign_up_ecpa": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "The cost per sign up conversion. In the account's currency (Reddit's microcurrency divided by 1,000,000)."
+    },
+    "conversion_page_visit_clicks": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The click-through conversions count."
+    },
+    "conversion_page_visit_views": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The view-through conversions count."
+    },
+    "conversion_page_visit_ecpa": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "The cost per page visit conversion. In the account's currency (Reddit's microcurrency divided by 1,000,000)."
+    },
+    "conversion_view_content_clicks": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The click-through conversions count."
+    },
+    "conversion_view_content_views": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The view-through conversions count."
+    },
+    "conversion_view_content_ecpa": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "The cost per view content conversion. In the account's currency (Reddit's microcurrency divided by 1,000,000)."
+    },
+    "conversion_search_clicks": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The click-through conversions count."
+    },
+    "conversion_search_views": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The view-through conversions count."
+    },
+    "conversion_search_ecpa": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "The cost per search conversion. In the account's currency (Reddit's microcurrency divided by 1,000,000)."
+    },
+    "conversion_add_to_cart_clicks": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The click-through conversions count."
+    },
+    "conversion_add_to_cart_views": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The view-through conversions count."
+    },
+    "conversion_add_to_cart_ecpa": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "The cost per add to cart conversion. In the account's currency (Reddit's microcurrency divided by 1,000,000)."
+    },
+    "conversion_add_to_wishlist_clicks": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The click-through conversions count."
+    },
+    "conversion_add_to_wishlist_views": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The view-through conversions count."
+    },
+    "conversion_add_to_wishlist_ecpa": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "The cost per add to wishlist conversion. In the account's currency (Reddit's microcurrency divided by 1,000,000)."
+    },
+    "conversion_custom_clicks": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The number of clicks for this custom conversion event."
+    },
+    "conversion_custom_views": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The number of views for this custom conversion event."
+    },
+    "conversion_custom_ecpa": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "The effective cost per action for this custom conversion event. In the account's currency (Reddit's microcurrency divided by 1,000,000)."
+    },
+    "conversion_purchase_total_value": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The total value of the purchase."
+    },
+    "conversion_purchase_avg_value": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "The average value of a purchase."
+    },
+    "conversion_purchase_total_items": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The total size of the purchase."
+    },
+    "conversion_add_to_cart_total_value": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The total value of the shopping cart."
+    },
+    "conversion_add_to_cart_avg_value": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "The average value of the shopping cart."
+    },
+    "conversion_add_to_cart_total_items": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The total size of the shopping cart."
+    },
+    "conversion_add_to_wishlist_total_value": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The total value of the wish list."
+    },
+    "conversion_add_to_wishlist_avg_value": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "The average value of the wish list."
+    },
+    "conversion_add_to_wishlist_total_items": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The total size of the wish list."
+    },
+    "conversion_custom_total_value": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The total value for this custom conversion event."
+    },
+    "conversion_custom_avg_value": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "The average value for this custom conversion event."
+    },
+    "conversion_custom_total_items": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The total items for this custom conversion event."
+    },
+    "conversion_lead_total_value": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The total value of leads."
+    },
+    "conversion_lead_avg_value": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "The average value of a lead."
+    },
+    "conversion_signup_total_value": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The total value of signups."
+    },
+    "conversion_signup_avg_value": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "The average value of a signup."
+    },
+    "spend_micro": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The amount spent during this report period, in microcurrency as Reddit returns it (spend times 1,000,000)."
+    },
+    "metrics_updated_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "When Reddit last updated these metrics (UTC)."
+    }
+  }
+}

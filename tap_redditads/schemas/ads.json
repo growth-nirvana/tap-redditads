@@ -1,84 +1,234 @@
 {
-    "$schema": "http://json-schema.org/draft-07/schema#",
-    "type": "object",
-    "properties": {
-      "id": {
-        "type": ["string", "null"]
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The ad type used for a Reddit Max creative template."
+    },
+    "ad_account_id": {
+      "type": [
+        "string"
+      ],
+      "description": "The ad account ID."
+    },
+    "ad_group_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The ID of the ad group this ad belongs to."
+    },
+    "campaign_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The ID of the ad's campaign."
+    },
+    "campaign_objective_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The [campaign objective](https://business.reddithelp.com/s/article/Ad-campaign-objectives)."
+    },
+    "click_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The URL users are directed to when they click the ad. When `shopping_creative` is set (catalog/product ads), `click_url` is not used for ad delivery; if both are sent in create or update requests, `click_url` is ignored. > **Important:** Updating an ad or creative may update `destination_url`, which `click_url` often needs to match. [Update `click_url` to match its value](/docs/v3/guides/programs/campaign/match-destination-and-click-url) for **image**, **carousel**, or **video** formats."
+    },
+    "click_url_query_parameters": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Optional query parameters to be appended to the `click_url`."
+    },
+    "configured_status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The ad's status set by the ad account. Can differ from `effective_status` depending on context, such as pending billing information."
+    },
+    "created_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "When this entity was created ([ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html))."
+    },
+    "delivery_status": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string"
+        ]
       },
-      "ad_account_id": {
-        "type": ["string", "null"]
-      },
-      "ad_group_id": {
-        "type": ["string", "null"]
-      },
-      "campaign_id": {
-        "type": ["string", "null"]
-      },
-      "click_url": {
-        "type": ["string", "null"]
-      },
-      "name": {
-        "type": ["string", "null"]
-      },
-      "post_id": {
-        "type": ["string", "null"]
-      },
-      "post_url": {
-        "type": ["string", "null"]
-      },
-      "preview_expiry": {
-        "type": ["string", "null"]
-      },
-      "preview_url": {
-        "type": ["string", "null"]
-      },
-      "created_at": {
-        "type": ["string", "null"],
-        "format": "date-time"
-      },
-      "modified_at": {
-        "type": ["string", "null"],
-        "format": "date-time"
-      },
-      "profile_id": {
-        "type": ["string", "null"]
-      },
-      "rejection_reason": {
-        "type": ["string", "null"]
-      },
-      "effective_status": {
-        "type": ["string", "null"]
-      },
-      "configured_status": {
-        "type": ["string", "null"]
-      },
-      "event_trackers": {
-        "type": ["array", "null"],
-        "items": {
-          "type": "object",
-          "properties": {
-            "type": {
-              "type": ["string", "null"]
-            },
-            "url": {
-                "type": ["string", "null"]
-            }
-          }
-        }
-      },
-      "campaign_objective_type": {
-        "type": ["string", "null"]
-      },
-      "products": {
-        "type": ["array", "null"],
-        "items": {
-          "type": "object",
-          "properties": {
-            "product_id": {
-              "type": ["string", "null"]
-            }
-          }
-        }
-      }
+      "description": "The delivery statuses for this ad group."
+    },
+    "effective_status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The calculated status determining the real status of this entity."
+    },
+    "event_trackers": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "URLs to be called on certain events. Only URLs from Reddit's list of [approved measurement providers](https://business.reddithelp.com/s/article/Set-up-third-party-measurement) are allowed."
+    },
+    "id": {
+      "type": [
+        "string"
+      ],
+      "description": "The ad ID."
+    },
+    "modified_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "When this entity was last changed ([ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html))."
+    },
+    "name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The entity name."
+    },
+    "preview_expiry": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "When the link for `preview_url` will no longer work. Set to `null` to disable the preview URL. [Learn how to update this field](https://ads-api.reddit.com/docs/v3/preview-an-ad)."
+    },
+    "preview_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "A URL to preview the ad in a placement. Available only while `preview_expiry` is valid. Append `?comment_ad={{Preview ID}}` to a post URL to preview in a different placement."
+    },
+    "rejection_reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Why the ad was rejected."
+    },
+    "skadnetwork_metadata": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "post_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The ad's post ID."
+    },
+    "post_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The ad's post URL."
+    },
+    "products": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Products associated with the ad. Up to 6 products."
+    },
+    "profile_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The ID of the profile to create the dynamic ads for."
+    },
+    "profile_username": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "This field is never populated. It is deprecated and will be removed in the next API version."
+    },
+    "shopping_creative": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "materialization_status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The status of creating and updating ads from the template's creative inputs."
+    },
+    "asset_identifiers": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The creative assets that Reddit can use to generate ads for delivery."
+    },
+    "destination": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "A URL to navigate the user to."
+    },
+    "enhancements": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Details about enhancements associated with the creative."
+    },
+    "supplementary_text": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The supplementary text for the post. Used commonly as disclaimer text. **This is only available for select advertisers.** [Reach out](https://www.business.reddit.com/speak-with-a-reddit-ads-expert) for more details. > **Tip:** Limit to 100 characters for optimal display."
+    },
+    "thumbnail_asset_identifiers": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "A list of versioned thumbnail asset identifiers owned by the profile that can be used in the generated ads."
+    },
+    "error_reasons": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "A list of fatal errors encountered while attempting to materialize. Populates when `materialization_status` is `FAILED`."
     }
+  }
 }

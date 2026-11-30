@@ -1,97 +1,226 @@
 {
   "type": "object",
+  "additionalProperties": false,
   "properties": {
-    "id": {
-      "type": "string"
-    },
-    "account_id": {
-      "type": "string"
-    },
-    "campaign_id": {
-      "type": "string"
-    },
-    "bid_strategy": {
+    "type": {
       "type": [
         "string",
         "null"
-      ]
+      ],
+      "description": "The ad group type. `AUTOMATED` identifies an ad group in a Reddit Max campaign. See the [Max campaign setup guide](/docs/v3/guides/programs/campaign/max-campaign-setup)."
+    },
+    "ad_account_id": {
+      "type": [
+        "string"
+      ],
+      "description": "The ad account ID."
+    },
+    "bid_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The ad group's [bidding strategy](https://business.reddithelp.com/s/article/How-much-do-Reddit-Ads-cost#bidding-strategies), which must fit the `optimization_goal` and campaign `objective`. For campaign budget optimization (CBO), this must match the campaign's bid type."
     },
     "bid_value": {
       "type": [
-        "number",
+        "integer",
         "null"
-      ]
+      ],
+      "description": "The amount to pay per bidding event (microcurrency). Must be between $3.50 and $100 USD when `bid_type` is `CPM`."
+    },
+    "campaign_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The campaign ID."
+    },
+    "campaign_objective_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The campaign's objective type."
     },
     "configured_status": {
       "type": [
         "string",
         "null"
-      ]
+      ],
+      "description": "The ad group's status set by the ad account. Can differ from `effective_status` depending on context, such as pending billing information."
+    },
+    "created_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "When this entity was created ([ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html))."
+    },
+    "delivery_status": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string"
+        ]
+      },
+      "description": "The delivery statuses for this ad group."
     },
     "effective_status": {
       "type": [
         "string",
         "null"
-      ]
+      ],
+      "description": "The calculated status determining the real status of this entity."
     },
     "end_time": {
       "type": [
         "string",
         "null"
       ],
-      "format": "date-time"
-    },
-    "modified_at": {
-      "type": ["string", "null"],
-      "format": "date-time"
-    },
-    "expand_targeting": {
-      "type": [
-        "boolean",
-        "null"
-      ]
+      "description": "When the ad group will stop delivering ([ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html)). If `null`, the ad group will run continuously. For campaign budget optimization (CBO), this must match or be earlier than the campaign end time. Set this to `null` if the campaign end time is also `null`."
     },
     "goal_type": {
       "type": [
         "string",
         "null"
-      ]
+      ],
+      "description": "The ad group's goal type. For campaign budget optimization (CBO), this must match the campaign's goal type."
     },
     "goal_value": {
       "type": [
-        "number",
+        "integer",
         "null"
-      ]
+      ],
+      "description": "The value used to determine if the goal has been met. Measured in microcurrency for monetary goal types. Set to `null` for campaign budget optimization. > **Note:** This value is based on `goal_type`. Therefore, for `PERCENTAGE` goals, this value should be a value between 0 and 100."
     },
-    "is_processing": {
+    "id": {
+      "type": [
+        "string"
+      ],
+      "description": "The ad group ID."
+    },
+    "is_campaign_budget_optimization": {
       "type": [
         "boolean",
         "null"
-      ]
+      ],
+      "description": "Whether the ad group belongs to a CBO (campaign budget optimization) campaign. This cannot be modified with the API."
+    },
+    "modified_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "When this entity was last changed ([ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html))."
     },
     "name": {
       "type": [
         "string",
         "null"
-      ]
+      ],
+      "description": "The entity name."
     },
-    "optimization_strategy_type": {
+    "optimization_goal": {
       "type": [
         "string",
         "null"
-      ]
+      ],
+      "description": "The event you want to measure. Must match the campaign's optimization goal for CBO campaigns. Set to `NULL` for conversions or app installs objectives to default from the campaign. **This can't be changed later.** See the [goal options](https://ads-api.reddit.com/docs/v3/operations/Create%20Ad%20Group#optimization-goal-options)."
     },
     "start_time": {
       "type": [
         "string",
         "null"
       ],
-      "format": "date-time"
+      "description": "When the ad group will begin to deliver ([ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html)). Required if `end_time` is set. If `null`, the ad group will run continuously starting today. For ad groups in a campaign with a start time in the future, this must match or be later than the campaign start time."
+    },
+    "targeting": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "view_through_conversion_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The type of view-through conversion being measured. For ad groups under CBO campaigns, this field must match the campaign's `view_through_conversion_type`."
+    },
+    "conversion_pixel_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The ad group's Pixel ID. > **Important:** This field is required for all ad groups starting July 13th, 2026. Retrieve your Pixels with [`List Pixels by Ad Account`](https://ads-api.reddit.com/docs/v3/operations/List%20Pixels%20By%20Ad%20Account)."
+    },
+    "app_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The Apple App Store or Google Play Store app ID. Used for `APP_INSTALLS` campaigns. See the [iOS App Install limits](https://ads-api.reddit.com/docs/v3/operations/Get%20SKAdNetwork%20Availability)."
+    },
+    "bid_strategy": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The ad group's bid strategy. For CBO campaigns, this must match the campaign's bid strategy."
+    },
+    "optimization_strategy_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The optimization strategy type."
+    },
+    "product_set_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The ad group's product set. Required for all [`CATALOG_SALES` ads](https://business.reddithelp.com/s/article/catalogs). Used to select products for dynamic product ads, or link an ad group to a specific catalog for static ads. > **Tip:** Use [`List Product Catalogs`](https://ads-api.reddit.com/docs/v3/operations/List%20Product%20Catalogs) and then [`List Product Sets`](https://ads-api.reddit.com/docs/v3/operations/List%20Product%20Sets) to retrieve this value."
+    },
+    "saved_audience_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The saved audience ID."
+    },
+    "schedule": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The recurring weekly window(s) when an ad group may deliver. Day values are `0` (Sunday) through `6` (Saturday); hour values are `0`\u2013`23` on a 24-hour clock (in the ad group's time zone)."
+    },
+    "shopping_targeting": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "shopping_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The type of ads an ad group should contain for shopping ads."
+    },
+    "skadnetwork_metadata": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Metadata of the SKAdNetwork source ID."
     }
-  },
-  "required": [
-    "id",
-    "account_id",
-    "campaign_id"
-  ]
+  }
 }

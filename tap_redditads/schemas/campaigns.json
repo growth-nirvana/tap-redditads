@@ -1,47 +1,226 @@
 {
-    "$schema": "http://json-schema.org/draft-07/schema#",
-    "type": "object",
-    "properties": {
-      "id": {
-        "type": ["string", "null"]
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "ad_account_id": {
+      "type": [
+        "string"
+      ],
+      "description": "The ad account ID."
+    },
+    "configured_status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The campaign's status set by the ad account. Can differ from `effective_status` depending on context, such as pending billing information."
+    },
+    "created_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "When this entity was created ([ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html))."
+    },
+    "delivery_status": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string"
+        ]
       },
-      "ad_account_id": {
-        "type": ["string", "null"]
+      "description": "The delivery statuses for this ad group."
+    },
+    "effective_status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The calculated status determining the real status of this entity."
+    },
+    "funding_instrument_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The campaign-level funding instrument ID."
+    },
+    "goal_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The campaign goal type. Used when `is_campaign_budget_optimization` is `true`. > **Important:** This cannot be changed after publishing the campaign."
+    },
+    "goal_value": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Campaign-level goal value (microcurrency). Only works when `is_campaign_budget_optimization` is `true`."
+    },
+    "id": {
+      "type": [
+        "string"
+      ],
+      "description": "The campaign ID."
+    },
+    "modified_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "When this entity was last changed ([ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html))."
+    },
+    "name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The entity name."
+    },
+    "objective": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The [campaign objective](https://business.reddithelp.com/s/article/Ad-campaign-objectives)."
+    },
+    "use_catalog": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Whether the campaign uses a product catalog. It can be `true` only when `objective` is `SALES`. Omitted when unset. When `true`, all ad groups in the campaign must use a catalog."
+    },
+    "special_ad_categories": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string"
+        ]
       },
-      "name": {
-        "type": ["string", "null"]
-      },
-      "objective": {
-        "type": ["string", "null"]
-      },
-      "funding_instrument_id": {
-        "type": ["string", "null"]
-      },
-      "effective_status": {
-        "type": ["string", "null"]
-      },
-      "configured_status": {
-        "type": ["string", "null"]
-      },
-      "goal_value": {
-        "type": ["integer", "null"]
-      },
-      "goal_type": {
-        "type": ["string", "null"]
-      },
-      "created_at": {
-        "type": ["string", "null"],
-        "format": "date-time"
-      },
-      "modified_at": {
-        "type": ["string", "null"],
-        "format": "date-time"
-      },
-      "spend_cap": {
-        "type": ["integer", "null"]
-      },
-      "app_id": {
-        "type": ["string", "null"]
-      }
+      "description": "Indicates whether the campaign falls under [special ad categories](https://business.reddithelp.com/s/article/about-campaigns#special-ad-category), which affects [targeting](https://business.reddithelp.com/s/article/Reddit-Advertising-Policy-Targeting-Guidelines). > **Important:** This can't be changed after publishing the campaign."
+    },
+    "is_campaign_budget_optimization": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Whether the campaign uses campaign budget optimization. > **Important:** This can't be changed after publishing the campaign."
+    },
+    "spend_cap": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Campaign lifetime spend cap (microcurrency). Available for non-CBO campaigns and when `goal_type` is `DAILY_SPEND` for CBO campaigns."
+    },
+    "start_time": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "When the campaign will begin to deliver ([ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html)). Required and only available when `is_campaign_budget_optimization` is `true`."
+    },
+    "end_time": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "When the campaign will stop delivering ([ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html)). A non-null value is required if `goal_type` is `LIFETIME_SPEND`."
+    },
+    "schedule": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The recurring weekly window(s) when the campaign may deliver. Day values are `0` (Sunday) through `6` (Saturday); hour values are `0`\u2013`23` on a 24-hour clock (in the campaign's time zone). An empty array or `null` means the campaign may deliver at any time. Only available when `is_campaign_budget_optimization` is `true`, in which case it replaces the schedule of every ad group in the campaign."
+    },
+    "optimization_goal": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The event you want to measure for this campaign. Required when `is_campaign_budget_optimization` is `true` for conversions or video view campaigns. **This can't be changed later.**"
+    },
+    "bid_strategy": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The campaign's bid strategy. Required when `is_campaign_budget_optimization` is `true`."
+    },
+    "bid_value": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The amount to pay per bidding event (microcurrency). Used when `is_campaign_budget_optimization` is `true`. Optional when `bid_strategy` is `MAXIMIZE_VOLUME`. If set at campaign level, it **can't be set** at ad group level."
+    },
+    "bid_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The campaign's bid type. Required when `is_campaign_budget_optimization` is `true`."
+    },
+    "app_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The Apple App Store or Google Play Store app ID. Used for `APP_INSTALLS` campaigns. See the [iOS App Install limits](https://ads-api.reddit.com/docs/v3/operations/Get%20SKAdNetwork%20Availability)."
+    },
+    "view_through_conversion_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The conversion attribution window. Determines how conversions are counted after a user interacts with an ad. Only available when `is_campaign_budget_optimization` is `true`. > **Important:** This cannot be changed after publishing the campaign."
+    },
+    "type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The campaign type. `AUTOMATED` identifies a Reddit Max campaign. See the [Max campaign setup guide](/docs/v3/guides/programs/campaign/max-campaign-setup)."
+    },
+    "is_max": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Indicates whether this is a Reddit Max campaign."
+    },
+    "skadnetwork_metadata": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Metadata of the SKAdNetwork source ID."
+    },
+    "invoice_label": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "A free-form label agencies can use for tracking and reconciliation purposes on the resulting invoice. Only settable on campaigns whose funding instrument is **not** a credit card; attempts to set this field on credit-card-funded campaigns are ignored."
+    },
+    "conversion_pixel_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The Pixel ID used for measurement and optimization. Only works when `is_campaign_budget_optimization` is `true`. This **cannot** be changed after publishing the campaign. > **Important:** This field is required for all CBO campaigns starting July 13th, 2026. Retrieve your Pixels with [`List Pixels by Ad Account`](https://ads-api.reddit.com/docs/v3/operations/List%20Pixels%20By%20Ad%20Account)."
     }
+  }
 }

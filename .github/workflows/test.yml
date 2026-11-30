@@ -5,7 +5,7 @@ name: Test tap-redditads
 
 on:
   push:
-    branches: [main]
+    branches: [main, aria]
     paths:
     - .github/workflows/test.yml
     - tap_redditads/**
@@ -14,7 +14,7 @@ on:
     - uv.lock
     - tox.ini
   pull_request:
-    branches: [main]
+    branches: [main, aria]
     paths:
     - .github/workflows/test.yml
     - tap_redditads/**
@@ -34,7 +34,6 @@ jobs:
       fail-fast: false
       matrix:
         python-version:
-        - "3.9"
         - "3.10"
         - "3.11"
         - "3.12"
