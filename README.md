@@ -1,6 +1,27 @@
 # tap-redditads
 
-`tap-redditads` is a Singer tap for RedditAds.
+`tap-redditads` is a Singer tap for the Reddit Ads API v3 (`ads-api.reddit.com/api/v3`).
+
+## The `aria` branch
+
+Built for Aria's runner (aria-singer-taps' `reddit_ads` connector):
+
+- **Accounts:** `ad_account_ids` (any number; the legacy `account_id` is one more). Every stream is
+  read once per ad account and every row carries `ad_account_id`.
+- **Streams:** `ad_accounts` (`GET /ad_accounts/{id}`), `campaigns`, `ad_groups`, `ads` (every one
+  each run, paged by `pagination.next_url`), and `campaign_report`, `ad_group_report`, `ad_report`
+  (`POST /ad_accounts/{id}/reports`, breakdowns `[<ID>, DATE]`, the fields in `tap_redditads/fields.py`).
+- **Report days** are the ad account's own (`time_zone_id`, as Reddit's Ads Manager shows them;
+  `report_time_zone` overrides it). Each run reads from the account's `date` bookmark less
+  `lookback_days` (30: Reddit restates recent days as conversions arrive), in windows of
+  `report_window_days`, through `end_date` or the account's today.
+- **Money:** `spend`, `cpc`, `ecpm`, `cpv` and the `*_ecpa` columns are in the account's currency
+  (Reddit's microcurrency / 1,000,000); `spend_micro` keeps Reddit's integer.
+- **Auth:** `client_id`, `client_secret` and a permanent `refresh_token` (authorization code flow,
+  `duration=permanent`, scope `adsread`); one access token a run, minted again on a 401. A refused
+  refresh token fails with `invalid_grant`.
+- Objects and arrays of objects (targeting, schedule, ...) are written as JSON text.
+- Schemas come from Reddit's OpenAPI document: `python scripts/build_schemas.py openapi.json`.
 
 Built with the [Meltano Tap SDK](https://sdk.meltano.com) for Singer Taps.
 
