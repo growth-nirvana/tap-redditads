@@ -60,14 +60,9 @@
     },
     "delivery_status": {
       "type": [
-        "array",
+        "string",
         "null"
       ],
-      "items": {
-        "type": [
-          "string"
-        ]
-      },
       "description": "The delivery statuses for this ad group."
     },
     "effective_status": {

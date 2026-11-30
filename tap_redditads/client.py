@@ -120,6 +120,6 @@ class RedditAdsStream(RESTStream):
             if schema is None:
                 continue
             types = schema.get("type") or []
-            if isinstance(value, (dict, list)) and "string" in types and "array" not in types:
+            if isinstance(value, (dict, list)) and "string" in types:
                 row[name] = json.dumps(value, sort_keys=True, separators=(",", ":"))
         return row

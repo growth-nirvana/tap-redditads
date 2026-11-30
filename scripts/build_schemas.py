@@ -3,8 +3,8 @@
     curl -s https://ads-api.reddit.com/api/v3/openapi.json -o /tmp/reddit-openapi.json
     python scripts/build_schemas.py /tmp/reddit-openapi.json
 
-Entity streams get every property Reddit documents for the list response. Objects and arrays of
-objects are typed as strings: the tap writes them as JSON text. Report streams get exactly the
+Entity streams get every property Reddit documents for the list response. Objects and arrays are
+typed as strings: the tap writes them as JSON text. Report streams get exactly the
 fields the tap requests (tap_redditads.fields), plus the columns the tap adds.
 """
 
@@ -71,12 +71,8 @@ def main(openapi_path: str) -> None:
         elif k == {"boolean"}:
             out = {"type": ["boolean", "null"]}
         elif k == {"array"}:
-            items = res(node.get("items", {}))
-            item_kinds = kinds(items) - {"null"}
-            if item_kinds and item_kinds <= {"string"}:
-                out = {"type": ["array", "null"], "items": {"type": ["string"]}}
-            else:
-                out = {"type": ["string", "null"]}
+            # Lists (of strings too) load as JSON text: one column, no child table.
+            out = {"type": ["string", "null"]}
         elif k == {"string"}:
             out = {"type": ["string", "null"]}
             if node.get("format") == "date-time":

@@ -84,14 +84,9 @@
     },
     "pixel_partner_preferences": {
       "type": [
-        "array",
+        "string",
         "null"
       ],
-      "items": {
-        "type": [
-          "string"
-        ]
-      },
       "description": "Pixel partners allowed by the advertiser."
     },
     "primary_contact_member_id": {
@@ -130,26 +125,16 @@
     },
     "excluded_communities": {
       "type": [
-        "array",
+        "string",
         "null"
       ],
-      "items": {
-        "type": [
-          "string"
-        ]
-      },
       "description": "The communities (\"subreddits\") excluded at the ad account level. Ads won't be eligible for auctions in these communities."
     },
     "excluded_keywords": {
       "type": [
-        "array",
+        "string",
         "null"
       ],
-      "items": {
-        "type": [
-          "string"
-        ]
-      },
       "description": "The keywords excluded at the ad account level. Ads won't be eligible for auctions if they contain these keywords."
     },
     "spend_cap_type": {
