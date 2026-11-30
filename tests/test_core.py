@@ -103,7 +103,7 @@ def test_entities_page_through_next_url_per_account(tap: TapRedditAds) -> None:
         if account == "a2_one" and "page.token" not in query:
             assert query["page.size"] == "1000"
             return {
-                "data": [{"id": "c1", "ad_account_id": "a2_one", "name": "C1", "schedule": [{"day": 1}]}],
+                "data": [{"id": "c1", "ad_account_id": "a2_one", "name": "C1", "schedule": [{"day": 1}], "special_ad_categories": ["NONE"]}],
                 "pagination": {"next_url": f"{base}/ad_accounts/a2_one/campaigns?page.token=abc&page.size=1000"},
             }
         if account == "a2_one":
@@ -116,7 +116,8 @@ def test_entities_page_through_next_url_per_account(tap: TapRedditAds) -> None:
     stream = _wire(tap, "campaigns", fake)
     rows = [r for p in stream.partitions for r in stream.get_records(p)]
     assert [(r["id"], r["ad_account_id"]) for r in rows] == [("c1", "a2_one"), ("c2", "a2_one"), ("c3", "a2_two")]
-    assert rows[0]["schedule"] == '[{"day":1}]'  # objects load as JSON text
+    assert rows[0]["schedule"] == '[{"day":1}]'  # objects and lists load as JSON text
+    assert rows[0]["special_ad_categories"] == '["NONE"]'
     assert all(r.headers["Authorization"] == "Bearer access" for r in fake.requests)
     assert all(r.headers["User-Agent"] == "test-agent" for r in fake.requests)
 

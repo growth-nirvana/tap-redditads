@@ -20,7 +20,7 @@ Built for Aria's runner (aria-singer-taps' `reddit_ads` connector):
 - **Auth:** `client_id`, `client_secret` and a permanent `refresh_token` (authorization code flow,
   `duration=permanent`, scope `adsread`); one access token a run, minted again on a 401. A refused
   refresh token fails with `invalid_grant`.
-- Objects and arrays of objects (targeting, schedule, ...) are written as JSON text.
+- Objects and lists (targeting, schedule, excluded_communities, ...) are written as JSON text.
 - Schemas come from Reddit's OpenAPI document: `python scripts/build_schemas.py openapi.json`.
 
 Built with the [Meltano Tap SDK](https://sdk.meltano.com) for Singer Taps.

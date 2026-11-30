@@ -1,6 +1,6 @@
 [project]
 name = "tap-redditads"
-version = "1.1.0"
+version = "1.1.1"
 description = "Singer tap for RedditAds, built with the Meltano Singer SDK."
 readme = "README.md"
 authors = [{ name = "Ella6882", email = "ella.runciman@agilebits.com" }]
