@@ -20,7 +20,6 @@ if t.TYPE_CHECKING:
     from singer_sdk.helpers.types import Context
 
 SCHEMAS_DIR = resources.files(__package__) / "schemas"
-MICRO = 1_000_000
 
 
 class LegacyFieldsRefused(FatalAPIError):
@@ -334,7 +333,7 @@ class ReportStream(RedditAdsStream):
     Days are the ad account's own (its time_zone_id), as in Reddit's Ads Manager. Each run reads
     from the account's bookmark less lookback_days (Reddit restates recent days as conversions
     arrive), in windows of report_window_days, through end_date or the account's today.
-    Money in microcurrency is written in the account's currency; spend_micro keeps Reddit's value.
+    Money is as Reddit sends it, in microcurrency (millionths of the account's currency), as Fivetran writes it.
 
     Before each window's rows, an ARIA_WINDOW message says which days were asked for that account
     (Aria's loader then replaces all of them, so a day Reddit no longer returns, e.g. after the
@@ -454,11 +453,6 @@ class ReportStream(RedditAdsStream):
         if row is None or not self.in_window(row):
             return None
         row["time_zone_id"] = self._time_zone
-        row["spend_micro"] = row.get("spend")
-        for column in fields.MICRO_COLUMNS:
-            value = row.get(column)
-            if value is not None:
-                row[column] = value / MICRO
         row["metrics_updated_at"] = self._metrics_updated_at
         return row
 
@@ -504,8 +498,8 @@ class ConversionsReportStream(ReportStream):
     name-keyed custom events (found once a run from its pixels' last_fired_at). With
     split_by_source, each standard event is asked for every action source (`conversion_metrics`)
     and written once per source; otherwise one row per event, as Reddit's plain fields give it.
-    ecpa is in the account's currency (ecpa_micro keeps Reddit's microcurrency); total_value and
-    avg_value are as Reddit sends them. The attribution window columns stay null: the API reports
+    ecpa is in microcurrency, as Reddit sends it and Fivetran writes it; total_value and avg_value
+    are as Reddit sends them. The attribution window columns stay null: the API reports
     under the account's attribution window only.
     """
 
@@ -618,10 +612,6 @@ class ConversionsReportStream(ReportStream):
         if row is None or not self.in_window(row):
             return None
         row["time_zone_id"] = self._time_zone
-        ecpa = row.get("ecpa")
-        row["ecpa_micro"] = ecpa
-        if ecpa is not None:
-            row["ecpa"] = ecpa / MICRO
         for column in ("clicks", "views", "total_items", "total_value"):
             value = row.get(column)
             if isinstance(value, float) and value.is_integer():

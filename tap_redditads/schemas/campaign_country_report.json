@@ -85,17 +85,17 @@
     },
     "spend": {
       "type": [
-        "number",
+        "integer",
         "null"
       ],
-      "description": "The amount spent during this report period. In the account's currency (Reddit's microcurrency divided by 1,000,000)."
+      "description": "The amount spent during this report period. In microcurrency (millionths of the account's currency), as Reddit sends it."
     },
     "cpc": {
       "type": [
         "number",
         "null"
       ],
-      "description": "The cost-per-click for this period. In the account's currency (Reddit's microcurrency divided by 1,000,000)."
+      "description": "The cost-per-click for this period. In microcurrency (millionths of the account's currency), as Reddit sends it."
     },
     "ctr": {
       "type": [
@@ -109,14 +109,14 @@
         "number",
         "null"
       ],
-      "description": "The effective cost per mille for this period. In the account's currency (Reddit's microcurrency divided by 1,000,000)."
+      "description": "The effective cost per mille for this period. In microcurrency (millionths of the account's currency), as Reddit sends it."
     },
     "cpv": {
       "type": [
         "number",
         "null"
       ],
-      "description": "The cost-per-view for this period. In the account's currency (Reddit's microcurrency divided by 1,000,000)."
+      "description": "The cost-per-view for this period. In microcurrency (millionths of the account's currency), as Reddit sends it."
     },
     "video_started": {
       "type": [
@@ -256,7 +256,7 @@
         "number",
         "null"
       ],
-      "description": "The key conversion effective cost per action. In the account's currency (Reddit's microcurrency divided by 1,000,000)."
+      "description": "The key conversion effective cost per action. In microcurrency (millionths of the account's currency), as Reddit sends it."
     },
     "reddit_leads": {
       "type": [
@@ -304,7 +304,7 @@
         "number",
         "null"
       ],
-      "description": "The cost per purchase conversion. In the account's currency (Reddit's microcurrency divided by 1,000,000)."
+      "description": "The cost per purchase conversion. In microcurrency (millionths of the account's currency), as Reddit sends it."
     },
     "conversion_lead_clicks": {
       "type": [
@@ -325,7 +325,7 @@
         "number",
         "null"
       ],
-      "description": "The cost per lead conversion. In the account's currency (Reddit's microcurrency divided by 1,000,000)."
+      "description": "The cost per lead conversion. In microcurrency (millionths of the account's currency), as Reddit sends it."
     },
     "conversion_sign_up_clicks": {
       "type": [
@@ -346,7 +346,7 @@
         "number",
         "null"
       ],
-      "description": "The cost per sign up conversion. In the account's currency (Reddit's microcurrency divided by 1,000,000)."
+      "description": "The cost per sign up conversion. In microcurrency (millionths of the account's currency), as Reddit sends it."
     },
     "conversion_page_visit_clicks": {
       "type": [
@@ -367,7 +367,7 @@
         "number",
         "null"
       ],
-      "description": "The cost per page visit conversion. In the account's currency (Reddit's microcurrency divided by 1,000,000)."
+      "description": "The cost per page visit conversion. In microcurrency (millionths of the account's currency), as Reddit sends it."
     },
     "conversion_view_content_clicks": {
       "type": [
@@ -388,7 +388,7 @@
         "number",
         "null"
       ],
-      "description": "The cost per view content conversion. In the account's currency (Reddit's microcurrency divided by 1,000,000)."
+      "description": "The cost per view content conversion. In microcurrency (millionths of the account's currency), as Reddit sends it."
     },
     "conversion_search_clicks": {
       "type": [
@@ -409,7 +409,7 @@
         "number",
         "null"
       ],
-      "description": "The cost per search conversion. In the account's currency (Reddit's microcurrency divided by 1,000,000)."
+      "description": "The cost per search conversion. In microcurrency (millionths of the account's currency), as Reddit sends it."
     },
     "conversion_add_to_cart_clicks": {
       "type": [
@@ -430,7 +430,7 @@
         "number",
         "null"
       ],
-      "description": "The cost per add to cart conversion. In the account's currency (Reddit's microcurrency divided by 1,000,000)."
+      "description": "The cost per add to cart conversion. In microcurrency (millionths of the account's currency), as Reddit sends it."
     },
     "conversion_add_to_wishlist_clicks": {
       "type": [
@@ -451,7 +451,7 @@
         "number",
         "null"
       ],
-      "description": "The cost per add to wishlist conversion. In the account's currency (Reddit's microcurrency divided by 1,000,000)."
+      "description": "The cost per add to wishlist conversion. In microcurrency (millionths of the account's currency), as Reddit sends it."
     },
     "conversion_custom_clicks": {
       "type": [
@@ -472,7 +472,7 @@
         "number",
         "null"
       ],
-      "description": "The effective cost per action for this custom conversion event. In the account's currency (Reddit's microcurrency divided by 1,000,000)."
+      "description": "The effective cost per action for this custom conversion event. In microcurrency (millionths of the account's currency), as Reddit sends it."
     },
     "conversion_purchase_total_value": {
       "type": [
@@ -760,13 +760,6 @@
         "null"
       ],
       "description": "The app install view content count."
-    },
-    "spend_micro": {
-      "type": [
-        "integer",
-        "null"
-      ],
-      "description": "The amount spent during this report period, in microcurrency as Reddit returns it (spend times 1,000,000)."
     },
     "metrics_updated_at": {
       "type": [

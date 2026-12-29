@@ -119,14 +119,16 @@
         "string",
         "null"
       ],
-      "description": "When the campaign will begin to deliver ([ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html)). Required and only available when `is_campaign_budget_optimization` is `true`."
+      "description": "When the campaign will begin to deliver ([ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html)). Required and only available when `is_campaign_budget_optimization` is `true`.",
+      "format": "date-time"
     },
     "end_time": {
       "type": [
         "string",
         "null"
       ],
-      "description": "When the campaign will stop delivering ([ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html)). A non-null value is required if `goal_type` is `LIFETIME_SPEND`."
+      "description": "When the campaign will stop delivering ([ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html)). A non-null value is required if `goal_type` is `LIFETIME_SPEND`.",
+      "format": "date-time"
     },
     "schedule": {
       "type": [

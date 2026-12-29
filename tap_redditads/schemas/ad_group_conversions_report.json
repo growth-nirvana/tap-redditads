@@ -60,14 +60,7 @@
         "number",
         "null"
       ],
-      "description": "Effective cost per action, in the account's currency (Reddit's microcurrency divided by 1,000,000)."
-    },
-    "ecpa_micro": {
-      "type": [
-        "number",
-        "null"
-      ],
-      "description": "Effective cost per action in microcurrency, as Reddit returns it."
+      "description": "Effective cost per action. In microcurrency (millionths of the account's currency), as Reddit sends it."
     },
     "total_value": {
       "type": [
