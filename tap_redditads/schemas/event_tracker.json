@@ -1,0 +1,45 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "ad_account_id": {
+      "type": [
+        "string"
+      ],
+      "description": "The ad account ID."
+    },
+    "account_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The ad account ID (the same as ad_account_id; Fivetran's name)."
+    },
+    "ad_id": {
+      "type": [
+        "string"
+      ],
+      "description": "The ad ID."
+    },
+    "index": {
+      "type": [
+        "integer"
+      ],
+      "description": "The item's place in its list, from 1."
+    },
+    "type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The tracker type (CLICK or VIEW)."
+    },
+    "url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The third-party tracking URL."
+    }
+  }
+}

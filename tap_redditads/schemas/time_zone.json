@@ -1,0 +1,47 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The time zone's abbreviation."
+    },
+    "dst_offset": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Additional offset when daylight saving time is active."
+    },
+    "id": {
+      "type": [
+        "string"
+      ],
+      "description": "The time zone's ID ([IANA](https://www.iana.org/time-zones))."
+    },
+    "is_dst_active": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Whether the time zone is currently in daylight saving time."
+    },
+    "name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The time zone's name."
+    },
+    "offset": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The time zone's offset (seconds)."
+    }
+  }
+}

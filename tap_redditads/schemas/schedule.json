@@ -1,0 +1,59 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "ad_account_id": {
+      "type": [
+        "string"
+      ],
+      "description": "The ad account ID."
+    },
+    "account_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The ad account ID (the same as ad_account_id; Fivetran's name)."
+    },
+    "ad_group_id": {
+      "type": [
+        "string"
+      ],
+      "description": "The ad group ID."
+    },
+    "index": {
+      "type": [
+        "integer"
+      ],
+      "description": "The item's place in its list, from 1."
+    },
+    "start_day": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The day the window starts (0 = Monday)."
+    },
+    "start_hour": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The hour the window starts."
+    },
+    "end_day": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The day the window ends."
+    },
+    "end_hour": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The hour the window ends."
+    }
+  }
+}

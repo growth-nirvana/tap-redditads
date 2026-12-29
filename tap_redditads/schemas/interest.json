@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "category": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The interest's category."
+    },
+    "id": {
+      "type": [
+        "string"
+      ],
+      "description": "The interest ID."
+    },
+    "name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The interest's name."
+    }
+  }
+}

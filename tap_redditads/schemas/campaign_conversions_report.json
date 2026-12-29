@@ -1,0 +1,157 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "ad_account_id": {
+      "type": [
+        "string"
+      ],
+      "description": "The ad account ID."
+    },
+    "account_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The ad account ID (the same as ad_account_id; Fivetran's name)."
+    },
+    "campaign_id": {
+      "type": [
+        "string"
+      ],
+      "description": "The campaign ID."
+    },
+    "date": {
+      "type": [
+        "string"
+      ],
+      "format": "date",
+      "description": "The day of the metrics, in the report's time zone (time_zone_id)."
+    },
+    "time_zone_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The time zone the report's days are in: the ad account's own."
+    },
+    "event_name": {
+      "type": [
+        "string"
+      ],
+      "description": "The conversion event: a standard one (purchase, lead, sign_up, page_visit, view_content, search, add_to_cart, add_to_wishlist, custom) or a custom event's own name."
+    },
+    "action_source": {
+      "type": [
+        "string"
+      ],
+      "description": "Where the conversion happened: WEBSITE, APP, PHYSICAL_STORE or OTHER."
+    },
+    "clicks": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Click-through conversions."
+    },
+    "views": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "View-through conversions."
+    },
+    "ecpa": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Effective cost per action, in the account's currency (Reddit's microcurrency divided by 1,000,000)."
+    },
+    "ecpa_micro": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Effective cost per action in microcurrency, as Reddit returns it."
+    },
+    "total_value": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The conversions' total value, as Reddit returns it (hundredths of the currency)."
+    },
+    "total_items": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The conversions' total items."
+    },
+    "avg_value": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "The conversions' average value, as Reddit returns it."
+    },
+    "roas": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Return on ad spend (custom events only; ROAS has no action source, so it is on the WEBSITE row)."
+    },
+    "click_through_conversion_attribution_window_day": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Fivetran's column. Reddit's Ads API v3 reports conversions under the ad account's attribution window only: always null."
+    },
+    "click_through_conversion_attribution_window_week": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Fivetran's column. Reddit's Ads API v3 reports conversions under the ad account's attribution window only: always null."
+    },
+    "click_through_conversion_attribution_window_month": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Fivetran's column. Reddit's Ads API v3 reports conversions under the ad account's attribution window only: always null."
+    },
+    "view_through_conversion_attribution_window_day": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Fivetran's column. Reddit's Ads API v3 reports conversions under the ad account's attribution window only: always null."
+    },
+    "view_through_conversion_attribution_window_week": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Fivetran's column. Reddit's Ads API v3 reports conversions under the ad account's attribution window only: always null."
+    },
+    "view_through_conversion_attribution_window_month": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Fivetran's column. Reddit's Ads API v3 reports conversions under the ad account's attribution window only: always null."
+    },
+    "metrics_updated_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "When Reddit last updated these metrics (UTC)."
+    }
+  }
+}

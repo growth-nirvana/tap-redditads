@@ -115,6 +115,9 @@ class RedditAdsStream(RESTStream):
             if not row.get("ad_account_id"):
                 row["ad_account_id"] = context["ad_account_id"]
         properties = self.schema["properties"]
+        if "account_id" in properties and row.get("ad_account_id"):
+            # Fivetran's name for the ad account column, next to ours.
+            row["account_id"] = row["ad_account_id"]
         for name, value in list(row.items()):
             schema = properties.get(name)
             if schema is None:

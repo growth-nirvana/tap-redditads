@@ -1,0 +1,38 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "ad_account_id": {
+      "type": [
+        "string"
+      ],
+      "description": "The ad account ID."
+    },
+    "account_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The ad account ID (the same as ad_account_id; Fivetran's name)."
+    },
+    "custom_audience_id": {
+      "type": [
+        "string"
+      ],
+      "description": "The custom audience ID."
+    },
+    "index": {
+      "type": [
+        "integer"
+      ],
+      "description": "The item's place in its list, from 1."
+    },
+    "value": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "A pixel event the audience is built from (pixel_audience_config.targetings)."
+    }
+  }
+}

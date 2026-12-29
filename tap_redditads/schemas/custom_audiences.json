@@ -1,0 +1,168 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The entity name."
+    },
+    "id": {
+      "type": [
+        "string"
+      ],
+      "description": "The custom audience ID."
+    },
+    "status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The custom audience's processing status."
+    },
+    "ad_account_id": {
+      "type": [
+        "string"
+      ],
+      "description": "The ID of the ad account that owns this custom audience."
+    },
+    "business_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The ID of the business that owns this custom audience."
+    },
+    "created_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "When this entity was created ([ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html))."
+    },
+    "delivery_status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The delivery statuses for this ad group."
+    },
+    "modified_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "When this entity was last changed ([ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html))."
+    },
+    "size_range_upper": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The upper bound of the estimated matched users for this audience."
+    },
+    "size_range_lower": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The lower bound of the estimated matched users for this audience."
+    },
+    "type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The custom audience type. Learn about [custom audiences](https://business.reddithelp.com/s/article/custom-audiences)."
+    },
+    "engagement_audience_config": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Configuration for an ENGAGEMENT_RETARGETING audience. Required when type is ENGAGEMENT_RETARGETING."
+    },
+    "lookalike_config": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Configuration for a Lookalike audience. Required when the Custom Audience Type is LOOKALIKE."
+    },
+    "pixel_audience_config": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Configuration for a website retargeting audience. In the API, website retargeting is represented by the `PIXEL_RETARGETING` type and the `pixel_audience_config` field."
+    },
+    "customer_list_config": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Details for the [customer list audience](https://business.reddithelp.com/s/article/custom-audiences#customer-lists)."
+    },
+    "cost": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The cost information for audiences using third-party data providers."
+    },
+    "account_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The ad account ID (the same as ad_account_id; Fivetran's name)."
+    },
+    "customer_list_config_external_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "customer_list_config.external_id."
+    },
+    "customer_list_config_origin": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "customer_list_config.origin."
+    },
+    "engagement_audience_configlookback_window_days": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "engagement_audience_config.lookback_window_days."
+    },
+    "lookalike_configsource_audience_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "lookalike_config.source_audience_id."
+    },
+    "pixel_audience_configlookback_window_days": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "pixel_audience_config.lookback_window_days, as text (Fivetran's type)."
+    },
+    "updated_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "When the audience was last modified (modified_at; Fivetran's name).",
+      "format": "date-time"
+    }
+  }
+}

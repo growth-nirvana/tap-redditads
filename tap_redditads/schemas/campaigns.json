@@ -211,6 +211,20 @@
         "null"
       ],
       "description": "The Pixel ID used for measurement and optimization. Only works when `is_campaign_budget_optimization` is `true`. This **cannot** be changed after publishing the campaign. > **Important:** This field is required for all CBO campaigns starting July 13th, 2026. Retrieve your Pixels with [`List Pixels by Ad Account`](https://ads-api.reddit.com/docs/v3/operations/List%20Pixels%20By%20Ad%20Account)."
+    },
+    "account_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The ad account ID (the same as ad_account_id; Fivetran's name)."
+    },
+    "is_processing": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Fivetran's column. Reddit's Ads API v3 has no such field: always null (Fivetran's column, null there too)."
     }
   }
 }

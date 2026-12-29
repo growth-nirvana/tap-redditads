@@ -216,6 +216,48 @@
         "null"
       ],
       "description": "Metadata of the SKAdNetwork source ID."
+    },
+    "account_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The ad account ID (the same as ad_account_id; Fivetran's name)."
+    },
+    "expand_targeting": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "targeting.expand_targeting: whether Reddit may expand the targeting."
+    },
+    "is_processing": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Fivetran's column. Reddit's Ads API v3 has no such field: always null (Fivetran's column, null there too)."
+    },
+    "targeting_gender": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "targeting.gender: the gender targeted (null: all)."
+    },
+    "targeting_min_age": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Fivetran's column. Reddit's Ads API v3 documents no age targeting: always null."
+    },
+    "targeting_max_age": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Fivetran's column. Reddit's Ads API v3 documents no age targeting: always null."
     }
   }
 }

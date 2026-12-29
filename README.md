@@ -8,9 +8,33 @@ Built for Aria's runner (aria-singer-taps' `reddit_ads` connector):
 
 - **Accounts:** `ad_account_ids` (any number; the legacy `account_id` is one more). Every stream is
   read once per ad account and every row carries `ad_account_id`.
-- **Streams:** `ad_accounts` (`GET /ad_accounts/{id}`), `campaigns`, `ad_groups`, `ads` (every one
-  each run, paged by `pagination.next_url`), and `campaign_report`, `ad_group_report`, `ad_report`
-  (`POST /ad_accounts/{id}/reports`, breakdowns `[<ID>, DATE]`, the fields in `tap_redditads/fields.py`).
+- **Streams** (Fivetran's Reddit Ads tables and columns, plus ours):
+  - Entities, every one each run, paged by `pagination.next_url`: `ad_accounts`
+    (`GET /ad_accounts/{id}`), `campaigns`, `ad_groups`, `ads`, `custom_audiences`.
+  - Tables made from those payloads (no request of their own when the entity stream syncs too; otherwise
+    one list read per account): `targeting_community`, `targeting_geolocation`, `targeting_interest`,
+    `targeting_keyword`, `targeting_custom_audience` (one row per value, `excluded` for the
+    `excluded_` lists), `targeting_device`, `schedule`, `event_tracker`,
+    `engagement_audience_campaign`, `engagement_audience_tracking_type`, `pixel_audience_targeting`.
+  - Daily reports (`POST /ad_accounts/{id}/reports`, breakdowns `[<IDs>, DATE]`, the fields in
+    `tap_redditads/fields.py`): `account_report`, `campaign_report`, `campaign_country_report`,
+    `ad_group_report`, `ad_report`.
+  - Conversions reports, one row per day x entity x `event_name` (x `action_source` for campaign and
+    ad): `account_conversions_report`, `campaign_conversions_report`,
+    `campaign_country_conversions_report`, `ad_group_conversions_report`, `ad_conversions_report`.
+    Events are Reddit's standard ones and the account's name-keyed custom events (found once a run
+    from its pixels' `last_fired_at`). Action sources come from `conversion_metrics`
+    (`_app`, `_offline`, `_other` answers; WEBSITE is the plain field).
+  - Reddit's catalogs, once a run (not per account): `geolocation`, `interest`, `time_zone`, and
+    `community` (about 700k rows, some 700 requests: sync it only when its table is needed).
+- **Fivetran's names:** every per-account row also has `account_id` (= `ad_account_id`);
+  `spend_micro` is Fivetran's `spend` (INT64 micros). Fivetran columns Reddit's API v3 has nothing for
+  are kept and always null: `is_processing`, `ads.search_term`, `targeting_min_age`/`_max_age`,
+  `community.daily_impressions`, and the conversions reports' `*_attribution_window_*` (v3 reports
+  under the account's attribution window only; they are null in Fivetran's tables too).
+- **Legacy app install fields:** Reddit's answer documents `app_install_install_count` and the other
+  unattributed counts Fivetran has, but its request enum no longer lists them. They are asked for;
+  if Reddit refuses, the run asks again without them and logs `REPORT LEGACY FIELDS REFUSED`.
 - **Report days** are the ad account's own (`time_zone_id`, as Reddit's Ads Manager shows them;
   `report_time_zone` overrides it). Each run reads from the account's `date` bookmark less
   `lookback_days` (30: Reddit restates recent days as conversions arrive), in windows of
