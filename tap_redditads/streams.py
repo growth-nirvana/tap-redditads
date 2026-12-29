@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import datetime as dt
+import json
+import sys
 import typing as t
 from importlib import resources
 
@@ -68,6 +70,10 @@ class ReportStream(RedditAdsStream):
     from the account's bookmark less lookback_days (Reddit restates recent days as conversions
     arrive), in windows of report_window_days, through end_date or the account's today.
     Money in microcurrency is written in the account's currency; spend_micro keeps Reddit's value.
+
+    Before each window's rows, an ARIA_WINDOW message says which days were asked for that account
+    (Aria's loader then replaces all of them, so a day Reddit no longer returns, e.g. after the
+    report time zone changed, doesn't stay behind). Other Singer targets ignore the message type.
     """
 
     rest_method = "POST"
@@ -112,6 +118,7 @@ class ReportStream(RedditAdsStream):
                 "REPORT %s ad_account=%s %s..%s time_zone=%s",
                 self.name, context["ad_account_id"], window[0], window[1], self._time_zone,
             )
+            write_window(self.name, context["ad_account_id"], window)
             yield from super().get_records(context)
 
     def prepare_request_payload(self, context: Context | None, next_page_token: t.Any | None) -> dict:
@@ -176,6 +183,19 @@ class AdReportStream(ReportStream):
     breakdown = "AD_ID"
     id_column = "ad_id"
     schema_filepath = SCHEMAS_DIR / "ad_report.json"
+
+
+def write_window(stream: str, ad_account_id: str, window: tuple[dt.date, dt.date]) -> None:
+    """The days asked for, as an ARIA_WINDOW line on stdout (where the SDK writes its messages)."""
+    message = {
+        "type": "ARIA_WINDOW",
+        "stream": stream,
+        "accounts": {"ad_account_id": ad_account_id},
+        "start": window[0].isoformat(),
+        "end": window[1].isoformat(),
+    }
+    sys.stdout.write(json.dumps(message) + "\n")
+    sys.stdout.flush()
 
 
 def _date(value: t.Any) -> dt.date:
