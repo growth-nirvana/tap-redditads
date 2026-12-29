@@ -1,0 +1,54 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "country": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The location's country ([ISO 3166-1 alpha-2](https://www.iso.org/iso-3166-country-codes.html))."
+    },
+    "dma": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The location's Designated Market Area (DMA) code."
+    },
+    "id": {
+      "type": [
+        "string"
+      ],
+      "description": "The geolocation ID."
+    },
+    "name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The geolocation's name."
+    },
+    "postal_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The location's postal code."
+    },
+    "city": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The location's city."
+    },
+    "region": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The location's country region. For US regions, this is the location's state."
+    }
+  }
+}

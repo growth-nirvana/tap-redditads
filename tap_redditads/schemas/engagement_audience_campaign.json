@@ -1,0 +1,31 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "ad_account_id": {
+      "type": [
+        "string"
+      ],
+      "description": "The ad account ID."
+    },
+    "account_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The ad account ID (the same as ad_account_id; Fivetran's name)."
+    },
+    "custom_audience_id": {
+      "type": [
+        "string"
+      ],
+      "description": "The custom audience ID."
+    },
+    "campaign_id": {
+      "type": [
+        "string"
+      ],
+      "description": "A campaign the engagement audience is built from."
+    }
+  }
+}

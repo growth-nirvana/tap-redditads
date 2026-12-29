@@ -8,6 +8,13 @@
       ],
       "description": "The ad account ID."
     },
+    "account_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The ad account ID (the same as ad_account_id; Fivetran's name)."
+    },
     "ad_group_id": {
       "type": [
         "string"
@@ -196,6 +203,20 @@
       ],
       "description": "The percentage of the video that was played."
     },
+    "video_plays_expanded": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The number of times the video was played while expanded."
+    },
+    "video_plays_with_sound": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The number of times the video was played with sound."
+    },
     "key_conversion_total_count": {
       "type": [
         "integer",
@@ -244,6 +265,19 @@
         "null"
       ],
       "description": "The return on ad spend for purchases in this period."
+    },
+    "priority": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The CM priority."
+    },
+    "gallery_item_caption": {
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "conversion_purchase_clicks": {
       "type": [
@@ -545,6 +579,181 @@
         "null"
       ],
       "description": "The average value of a signup."
+    },
+    "app_install_mmp_install_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The app install MMP install count."
+    },
+    "app_install_mmp_total_install_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The app install MMP total install count."
+    },
+    "app_install_skan_install_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The app install SKAN install count."
+    },
+    "app_install_skan_total_install_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The app install SKAN total install count."
+    },
+    "app_install_mmp_add_payment_info_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The app install MMP add payment info count."
+    },
+    "app_install_mmp_add_to_cart_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The app install MMP add to cart count."
+    },
+    "app_install_mmp_app_launch_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The app install MMP launch count."
+    },
+    "app_install_mmp_completed_tutorial_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The app install MMP completed tutorial count."
+    },
+    "app_install_mmp_level_achieved_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The app install MMP level achieved count."
+    },
+    "app_install_mmp_purchase_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The app install MMP purchase count."
+    },
+    "app_install_mmp_search_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The app install MMP search count."
+    },
+    "app_install_mmp_sign_up_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The app install MMP sign up count."
+    },
+    "app_install_mmp_spend_credits_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The app install MMP spend credits count."
+    },
+    "app_install_mmp_view_content_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The app install MMP view content count."
+    },
+    "app_install_add_payment_info_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The app install add payment info count."
+    },
+    "app_install_add_to_cart_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The app install add to cart count."
+    },
+    "app_install_app_launch_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The app install app launch count."
+    },
+    "app_install_completed_tutorial_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The app install completed tutorial count."
+    },
+    "app_install_install_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The app install install count."
+    },
+    "app_install_level_achieved_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The app install level achieved count."
+    },
+    "app_install_purchase_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The app install purchase count."
+    },
+    "app_install_search_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The app install search count."
+    },
+    "app_install_sign_up_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The app install sign up count."
+    },
+    "app_install_spend_credits_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The app install spend credits count."
+    },
+    "app_install_view_content_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The app install view content count."
     },
     "spend_micro": {
       "type": [

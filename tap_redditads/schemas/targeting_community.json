@@ -1,0 +1,37 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "ad_account_id": {
+      "type": [
+        "string"
+      ],
+      "description": "The ad account ID."
+    },
+    "account_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The ad account ID (the same as ad_account_id; Fivetran's name)."
+    },
+    "ad_group_id": {
+      "type": [
+        "string"
+      ],
+      "description": "The ad group ID."
+    },
+    "community_id": {
+      "type": [
+        "string"
+      ],
+      "description": "The community's name, as the ad group's targeting lists it."
+    },
+    "excluded": {
+      "type": [
+        "boolean"
+      ],
+      "description": "True when it comes from the excluded_ list (targeted away)."
+    }
+  }
+}

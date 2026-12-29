@@ -1,0 +1,66 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "ad_account_id": {
+      "type": [
+        "string"
+      ],
+      "description": "The ad account ID."
+    },
+    "account_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The ad account ID (the same as ad_account_id; Fivetran's name)."
+    },
+    "ad_group_id": {
+      "type": [
+        "string"
+      ],
+      "description": "The ad group ID."
+    },
+    "index": {
+      "type": [
+        "integer"
+      ],
+      "description": "The item's place in its list, from 1."
+    },
+    "type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The device type."
+    },
+    "os": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The operating system."
+    },
+    "min_version": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The lowest OS version targeted."
+    },
+    "max_version": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The highest OS version targeted."
+    },
+    "label_map": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The device's label map (JSON text)."
+    }
+  }
+}

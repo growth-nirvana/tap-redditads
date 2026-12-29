@@ -84,13 +84,17 @@ def _wire(tap: TapRedditAds, stream_name: str, fake: FakeReddit):
 
 
 def test_streams_and_keys(tap: TapRedditAds) -> None:
-    assert sorted(tap.streams) == sorted(
-        ["ad_accounts", "campaigns", "ad_groups", "ads", "campaign_report", "ad_group_report", "ad_report"]
-    )
+    for name in ["ad_accounts", "campaigns", "ad_groups", "ads", "campaign_report", "ad_group_report", "ad_report"]:
+        assert name in tap.streams
     assert tap.streams["ad_report"].primary_keys == ["ad_account_id", "ad_id", "date"]
     assert tap.streams["campaigns"].primary_keys == ["id"]
+    reference = {"community", "geolocation", "interest", "time_zone"}
     for name in tap.streams:
-        assert "ad_account_id" in tap.streams[name].schema["properties"]
+        properties = tap.streams[name].schema["properties"]
+        if name in reference:
+            assert "ad_account_id" not in properties
+        else:
+            assert "ad_account_id" in properties and "account_id" in properties
 
 
 def test_entities_page_through_next_url_per_account(tap: TapRedditAds) -> None:

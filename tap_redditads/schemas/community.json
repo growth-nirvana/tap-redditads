@@ -1,0 +1,54 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "categories": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The categories associated with this community."
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "An auto-generated description of the community."
+    },
+    "icon_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The community's icon URL."
+    },
+    "id": {
+      "type": [
+        "string"
+      ],
+      "description": "The community ID."
+    },
+    "name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The community's name."
+    },
+    "subscriber_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The community's subscriber total."
+    },
+    "daily_impressions": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Fivetran's column. Reddit's Ads API v3 has no such field: always null (Fivetran's column, null there too)."
+    }
+  }
+}
