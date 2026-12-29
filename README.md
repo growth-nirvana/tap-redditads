@@ -27,8 +27,7 @@ Built for Aria's runner (aria-singer-taps' `reddit_ads` connector):
     (`_app`, `_offline`, `_other` answers; WEBSITE is the plain field).
   - Reddit's catalogs, once a run (not per account): `geolocation`, `interest`, `time_zone`, and
     `community` (about 700k rows, some 700 requests: sync it only when its table is needed).
-- **Fivetran's names:** every per-account row also has `account_id` (= `ad_account_id`);
-  `spend_micro` is Fivetran's `spend` (INT64 micros). Fivetran columns Reddit's API v3 has nothing for
+- **Fivetran's names:** every per-account row also has `account_id` (= `ad_account_id`). Fivetran columns Reddit's API v3 has nothing for
   are kept and always null: `is_processing`, `ads.search_term`, `targeting_min_age`/`_max_age`,
   `community.daily_impressions`, and the conversions reports' `*_attribution_window_*` (v3 reports
   under the account's attribution window only; they are null in Fivetran's tables too).
@@ -39,8 +38,9 @@ Built for Aria's runner (aria-singer-taps' `reddit_ads` connector):
   `report_time_zone` overrides it). Each run reads from the account's `date` bookmark less
   `lookback_days` (30: Reddit restates recent days as conversions arrive), in windows of
   `report_window_days`, through `end_date` or the account's today.
-- **Money:** `spend`, `cpc`, `ecpm`, `cpv` and the `*_ecpa` columns are in the account's currency
-  (Reddit's microcurrency / 1,000,000); `spend_micro` keeps Reddit's integer.
+- **Money:** `spend` (an integer), `cpc`, `ecpm`, `cpv` and the `*_ecpa` / `ecpa` columns are in
+  microcurrency (millionths of the account's currency), as Reddit sends them and Fivetran writes them.
+- **Times:** `campaigns` and `ad_groups` `start_time` / `end_time` are date-times (TIMESTAMP), as Fivetran types them.
 - **Auth:** `client_id`, `client_secret` and a permanent `refresh_token` (authorization code flow,
   `duration=permanent`, scope `adsread`); one access token a run, minted again on a 401. A refused
   refresh token fails with `invalid_grant`.

@@ -138,8 +138,8 @@ REPORT_METRICS: list[str] = [
     *APP_INSTALL_FIELDS,
 ]
 
-# Money Reddit reports in microcurrency (millionths of the account's currency). The tap writes
-# them divided by 1,000,000; spend is also kept as Reddit sent it (spend_micro).
+# Money Reddit reports in microcurrency (millionths of the account's currency). The tap writes it
+# as Reddit sends it, as Fivetran does (spend an integer).
 MICRO_COLUMNS: frozenset[str] = frozenset(
     {"spend", "cpc", "ecpm", "cpv", "key_conversion_ecpa"}
     | {f"conversion_{event.lower()}_ecpa" for event in _CONVERSION_EVENTS}

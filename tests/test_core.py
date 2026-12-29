@@ -172,10 +172,10 @@ def test_report_body_windows_lookback_and_money(make_tap, monkeypatch: pytest.Mo
     # The 11-02 row comes back in both windows' answers here; only the first window keeps it.
     assert len(rows) == 1
     row = rows[0]
-    assert row["spend"] == pytest.approx(12.345678)
-    assert row["spend_micro"] == 12_345_678
-    assert row["cpc"] == pytest.approx(1.5)
-    assert row["conversion_purchase_ecpa"] == pytest.approx(2.0)
+    # Money as Reddit sends it (microcurrency), as Fivetran writes it.
+    assert row["spend"] == 12_345_678 and "spend_micro" not in row
+    assert row["cpc"] == pytest.approx(1_500_000)
+    assert row["conversion_purchase_ecpa"] == pytest.approx(2_000_000)
     assert row["conversion_purchase_total_value"] == 4200
     assert row["ad_account_id"] == "a2_one"
     assert row["time_zone_id"] == "America/Los_Angeles"
@@ -210,7 +210,7 @@ def test_report_429_retries_then_reads(tap: TapRedditAds, monkeypatch: pytest.Mo
     monkeypatch.setattr(type(stream), "backoff_wait_generator", lambda self: _no_wait())
     monkeypatch.setattr(type(stream), "get_starting_replication_key_value", lambda self, c: None)
     rows = list(stream.get_records({"ad_account_id": "a2_two"}))
-    assert [r["spend"] for r in rows] == [1.0]
+    assert [r["spend"] for r in rows] == [1_000_000]
 
 
 def test_expired_token_is_minted_again_once(tap: TapRedditAds, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -258,12 +258,21 @@ def test_token_minted_with_basic_auth_and_reused(monkeypatch: pytest.MonkeyPatch
 def test_money_columns_are_in_the_report_schemas(tap: TapRedditAds) -> None:
     for name in fields.REPORT_LEVELS:
         properties = tap.streams[name].schema["properties"]
-        for column in fields.MICRO_COLUMNS:
+        for column in fields.MICRO_COLUMNS - {"spend"}:
             assert properties[column]["type"][0] == "number"
-        assert properties["spend_micro"]["type"][0] == "integer"
+        assert properties["spend"]["type"][0] == "integer"  # Fivetran's INT64 micros
+        assert "spend_micro" not in properties
         assert set(f.lower() for f in fields.REPORT_METRICS) <= set(properties)
 
 
 def test_legacy_account_id_is_one_more_account() -> None:
     t = TapRedditAds(config={**CONFIG, "account_id": "a2_three"}, parse_env_config=False)
     assert t.ad_account_ids == ["a2_one", "a2_two", "a2_three"]
+
+
+def test_campaign_and_ad_group_times_are_date_times(tap: TapRedditAds) -> None:
+    """Fivetran types start_time / end_time as TIMESTAMP."""
+    for name in ("campaigns", "ad_groups"):
+        properties = tap.streams[name].schema["properties"]
+        for column in ("start_time", "end_time"):
+            assert properties[column].get("format") == "date-time"

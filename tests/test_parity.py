@@ -186,8 +186,7 @@ def test_account_and_country_reports(make_tap, monkeypatch: pytest.MonkeyPatch) 
             "ad_account_id": "a2_one",
             "account_id": "a2_one",
             "date": "2026-11-02",
-            "spend": 2.5,
-            "spend_micro": 2_500_000,
+            "spend": 2_500_000,
             "video_plays_with_sound": 3,
             "app_install_install_count": 4,
         }
@@ -217,7 +216,7 @@ def test_legacy_fields_refused_are_asked_again_without(make_tap, monkeypatch: py
 
     fake.handlers["/api/v3/ad_accounts/a2_one/reports"] = report
     rows = _rows(stream)
-    assert [r["spend"] for r in rows] == [1.0]
+    assert [r["spend"] for r in rows] == [1_000_000]
     assert ["APP_INSTALL_INSTALL_COUNT" in a for a in asked] == [True, False]
     assert tap.legacy_report_fields is False
     assert "REPORT LEGACY FIELDS REFUSED" in capfd.readouterr().err
@@ -296,7 +295,7 @@ def test_conversions_report_by_event_and_action_source(make_tap, monkeypatch: py
     assert ("custom", "APP") not in by_key and ("custom", "WEBSITE") in by_key
     page_visit = by_key[("page_visit", "WEBSITE")]
     assert (page_visit["clicks"], page_visit["views"]) == (12, 3)
-    assert page_visit["ecpa"] == pytest.approx(2.5) and page_visit["ecpa_micro"] == 2_500_000.0
+    assert page_visit["ecpa"] == pytest.approx(2_500_000) and "ecpa_micro" not in page_visit
     assert by_key[("page_visit", "APP")]["clicks"] == 5
     assert by_key[("sign_up", "WEBSITE")]["total_value"] == 900
     assert by_key[("sign_up", "APP")]["total_value"] == 7
@@ -304,7 +303,7 @@ def test_conversions_report_by_event_and_action_source(make_tap, monkeypatch: py
     view_item = by_key[("view_item", "WEBSITE")]
     assert (view_item["clicks"], view_item["total_value"], view_item["roas"]) == (4, 240000, 0.5)
     assert isinstance(view_item["total_value"], int)
-    assert view_item["ecpa"] == pytest.approx(1.0)
+    assert view_item["ecpa"] == pytest.approx(1_000_000)
     assert by_key[("view_item", "APP")]["clicks"] == 1 and by_key[("view_item", "APP")].get("roas") is None
     row = rows[0]
     assert (row["ad_id"], row["date"], row["ad_account_id"], row["account_id"]) == ("ad1", "2026-11-02", "a2_one", "a2_one")
