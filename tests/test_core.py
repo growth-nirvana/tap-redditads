@@ -133,7 +133,7 @@ def test_next_url_on_another_host_is_refused(tap: TapRedditAds) -> None:
         list(stream.get_records({"ad_account_id": "a2_one"}))
 
 
-def test_report_body_windows_lookback_and_money(make_tap, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_report_body_windows_lookback_and_money(make_tap, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
     tap = make_tap(lookback_days=1, report_window_days=2)
     fake = FakeReddit()
     bodies: list[dict] = []
@@ -176,6 +176,12 @@ def test_report_body_windows_lookback_and_money(make_tap, monkeypatch: pytest.Mo
     assert row["ad_account_id"] == "a2_one"
     assert row["time_zone_id"] == "America/Los_Angeles"
     assert row["metrics_updated_at"] == "2026-11-04T10:00:00Z"
+    # Each asked window is said on stdout (Aria's loader replaces all of its days).
+    windows = [json.loads(line) for line in capsys.readouterr().out.splitlines() if '"ARIA_WINDOW"' in line]
+    assert windows == [
+        {"type": "ARIA_WINDOW", "stream": "ad_report", "accounts": {"ad_account_id": "a2_one"}, "start": "2026-11-01", "end": "2026-11-02"},
+        {"type": "ARIA_WINDOW", "stream": "ad_report", "accounts": {"ad_account_id": "a2_one"}, "start": "2026-11-03", "end": "2026-11-03"},
+    ]
 
 
 def test_report_without_bookmark_starts_at_start_date(tap: TapRedditAds, monkeypatch: pytest.MonkeyPatch) -> None:
