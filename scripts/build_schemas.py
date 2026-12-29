@@ -199,7 +199,7 @@ def main(openapi_path: str) -> None:
         {
             "ad_group_id": dict(ad_group_id),
             "index": dict(index),
-            "start_day": col("integer", "The day the window starts (0 = Monday)."),
+            "start_day": col("integer", "The day the window starts (0 = Sunday ... 6 = Saturday)."),
             "start_hour": col("integer", "The hour the window starts."),
             "end_day": col("integer", "The day the window ends."),
             "end_hour": col("integer", "The hour the window ends."),

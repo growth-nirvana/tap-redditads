@@ -32,7 +32,7 @@
         "integer",
         "null"
       ],
-      "description": "The day the window starts (0 = Monday)."
+      "description": "The day the window starts (0 = Sunday ... 6 = Saturday)."
     },
     "start_hour": {
       "type": [
